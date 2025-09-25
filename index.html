@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IRON BEAST - Магазин мотоциклов</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <div class="logo">IRON BEAST</div>
+            <ul class="nav-menu">
+                <li><a href="#home">Главная</a></li>
+                <li><a href="#catalog">Каталог</a></li>
+                <li><a href="#about">О нас</a></li>
+                <li><a href="#contact">Контакты</a></li>
+            </ul>
+            <button class="cart" onclick="toggleCart()">
+                Корзина <span class="cart-count" id="cartCount">0</span>
+            </button>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1>ЖЕЛЕЗНЫЕ ЗВЕРИ</h1>
+                <p>Мощь, скорость, адреналин - твой путь к свободе</p>
+                <a href="#catalog" class="cta-button">Выбрать мотоцикл</a>
+            </div>
+        </section>
+
+        <section id="catalog" class="section">
+            <h2 class="section-title">Наши мотоциклы</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="images/motorcycles/KOVI MAX 300.jpg" alt="kovimax" onerror="this.style.display='none'; this.parentNode.innerHTML='🏍️'">
+                    </div>
+                    <h3 class="product-name">KOVI MAX 300</h3>
+                    <div class="product-price">₴107 650</div>
+                    <p class="product-description">Это не просто "транспортное средство", это ключ к путешествиям.</p>
+                    <button class="buy-button" onclick="addToCart('KOVI MAX 300', 107650)">В корзину</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="images/motorcycles/KOVI ADVANCE 250.jpg" alt="koviadvance" onerror="this.style.display='none'; this.parentNode.innerHTML='🏍️'">
+                    </div>
+                    <h3 class="product-name">KOVI ADVANCE 250</h3>
+                    <div class="product-price">₴85 500</div>
+                    <p class="product-description">Мощный двигатель, легкий вес, специальная подвеска гарантируют выдающуюся маневренность.</p>
+                    <button class="buy-button" onclick="addToCart('KOVI ADVANCE250', 85500)">В корзину</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="images/motorcycles/geondakargns250.jpg" alt="geondakargns250" onerror="this.style.display='none'; this.parentNode.innerHTML='🏍️'">
+                    </div>
+                    <h3 class="product-name">GEON Dakar 250E</h3>
+                    <div class="product-price">₴134 022</div>
+                    <p class="product-description">Это то, о чем мечтает практически каждый мужчина, такой транспорт точно соберет все взгляды к себе.</p>
+                    <button class="buy-button" onclick="addToCart('GEON DAKAR GNS 250', 134022)">В корзину</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="images/motorcycles/GEONDAKARGNS300SMMOTARD.jpg" alt="GEON DAKAR GNS 300 SM MOTARD" onerror="this.style.display='none'; this.parentNode.innerHTML='🏍️'">
+                    </div>
+                    <h3 class="product-name">GEON DAKAR GNS 300 SM MOTARD</h3>
+                    <div class="product-price">₴123 199</div>
+                    <p class="product-description">Экономичный в расходе топлива, является удобным и стильным выбором для городского образа жизни.</p>
+                    <button class="buy-button" onclick="addToCart('GEON DAKAR GNS 300 SM MOTARD', 123199)">В корзину</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="images/motorcycles/Geon Scrambler 300.jpg" alt="Geon Scrambler 300" onerror="this.style.display='none'; this.parentNode.innerHTML='🏍️'">
+                    </div>
+                    <h3 class="product-name">GEON SCRAMBLER 300</h3>
+                    <div class="product-price">₴102 900 грн</div>
+                    <p class="product-description"></p>Это симбиоз элегантности и приключений. Элегантный дизайн GEON , вдохновленный классикой.</p>
+                    <button class="buy-button" onclick="addToCart('GEON SCRAMBLER 300', 102900)">В корзину</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="images/motorcycles/VOGE 300R (Loncin LX300-6 CR6).jpg" alt="VOGE 300R (Loncin LX300-6 CR6)" onerror="this.style.display='none'; this.parentNode.innerHTML='🏍️'">
+                    </div>
+                    <h3 class="product-name">VOGE 300R (Loncin LX300-6 CR6)</h3>
+                    <div class="product-price">₴114 125</div>
+                    <p class="product-description"> Большой ход подвески и высокий клиренс обеспечивают эффективную амортизацию.</p>
+                    <button class="buy-button" onclick="addToCart('VOGE 300R (Loncin LX300-6 CR6)', 114125)">В корзину</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">⚡</div>
+                    <h3 class="feature-title">Мощность</h3>
+                    <p>Только самые мощные и быстрые мотоциклы в нашем ассортименте</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🛠️</div>
+                    <h3 class="feature-title">Качество</h3>
+                    <p>Все байки проходят тщательную проверку и настройку наших мастеров</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🚚</div>
+                    <h3 class="feature-title">Доставка</h3>
+                    <p>Быстрая и безопасная доставка по всей Украине</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🔧</div>
+                    <h3 class="feature-title">Сервис</h3>
+                    <p>Полное техническое обслуживание и поддержка после покупки</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="section">
+            <h2 class="section-title">О нас</h2>
+            <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+                <p style="font-size: 1.3rem; margin-bottom: 30px; color: #cccccc;">
+                    <strong style="color: #ff0000;">IRON BEAST</strong> - это больше чем просто магазин мотоциклов. Мы - команда энтузиастов, 
+                    которые живут мотоциклами и понимают, что значит настоящая свобода на дороге.
+                </p>
+                <p style="font-size: 1.1rem; margin-bottom: 20px; color: #cccccc;">
+                    С 2015 года мы продаем только лучшие мотоциклы от ведущих производителей мира. 
+                    Каждый байк в нашем салоне - это произведение искусства, созданное для тех, 
+                    кто не боится скорости и жаждет адреналина.
+                </p>
+                <p style="font-size: 1.1rem; margin-bottom: 30px; color: #cccccc;">
+                    Наша миссия - дать каждому возможность почувствовать себя настоящим железным зверем на дороге.
+                </p>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; margin-top: 50px;">
+                    <div style="text-align: center;">
+                        <div style="font-size: 3rem; color: #ff0000; margin-bottom: 10px;">500+</div>
+                        <p style="color: #ffffff; font-weight: bold;">Довольных клиентов</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 3rem; color: #ff0000; margin-bottom: 10px;">10</div>
+                        <p style="color: #ffffff; font-weight: bold;">Лет опыта</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 3rem; color: #ff0000; margin-bottom: 10px;">50+</div>
+                        <p style="color: #ffffff; font-weight: bold;">Моделей в наличии</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section">
+            <h2 class="section-title">Контакты</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 50px; max-width: 1000px; margin: 0 auto;">
+                <div>
+                    <h3 style="color: #ff0000; font-size: 1.5rem; margin-bottom: 20px; text-transform: uppercase;">Наш адрес</h3>
+                    <p style="color: #cccccc; margin-bottom: 15px;">📍 г. Одесса</p>
+                    <p style="color: #cccccc; margin-bottom: 15px;">📞 +380000000000</p>
+                    <p style="color: #cccccc; margin-bottom: 15px;">📞 +380000000000</p>
+                    <p style="color: #cccccc; margin-bottom: 15px;">✉️ info@ironbeast.ua</p>
+                    <p style="color: #cccccc; margin-bottom: 15px;">🕒 Пн-Сб: 9:00 - 20:00, Вс: 10:00 - 18:00</p>
+                    
+                    <h4 style="color: #ff0000; margin: 30px 0 15px 0; text-transform: uppercase;">Социальные сети</h4>
+                    <p style="color: #cccccc; margin-bottom: 10px;">📱 Telegram: @ironbeast_moto</p>
+                    <p style="color: #cccccc; margin-bottom: 10px;">📷 Instagram: @ironbeast_official</p>
+                </div>
+                
+                <div>
+                    <h3 style="color: #ff0000; font-size: 1.5rem; margin-bottom: 20px; text-transform: uppercase;">Как нас найти</h3>
+                    <div style="background: #1a1a1a; padding: 20px; border-radius: 10px; border: 2px solid #ff0000;">
+                        <p style="color: #ffffff; margin-bottom: 15px;"><strong>🚗 На автомобиле:</strong></p>
+                        <p style="color: #cccccc; margin-bottom: 15px;"></p>
+                        
+                        <p style="color: #ffffff; margin-bottom: 15px;"><strong>🚇 На метро:</strong></p>
+                        <p style="color: #cccccc; margin-bottom: 15px;"></p>
+                        
+                        <p style="color: #ffffff; margin-bottom: 15px;"><strong>🅿️ Парковка:</strong></p>
+                        <p style="color: #cccccc;">Бесплатная парковка на 50 мест рядом с салоном</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">IRON BEAST</div>
+            <p>&copy; 2025 Iron Beast Motorcycles. Все права защищены.</p>
+            <p>Мотоциклы для настоящих ценителей скорости и свободы</p>
+        </div>
+    </footer>
+
+    
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeCart()">&times;</span>
+            <h2 style="color: #ff0000; text-align: center; margin-bottom: 20px; text-transform: uppercase;">Ваша корзина</h2>
+            <div id="cartItems"></div>
+            <div id="cartTotal" class="cart-total"></div>
+            
+            <form class="order-form" id="orderForm" onsubmit="submitOrder(event)">
+                <h3 style="color: #ff0000; margin-bottom: 20px; text-transform: uppercase; text-align: center;">Оформление заказа</h3>
+                
+                <div class="form-group">
+                    <label for="customerName">Ваше имя *</label>
+                    <input type="text" id="customerName" name="customerName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="customerPhone">Телефон *</label>
+                    <input type="tel" id="customerPhone" name="customerPhone" required placeholder="+380 (___) ___-__-__">
+                </div>
+                
+                <div class="form-group">
+                    <label for="customerEmail">Email *</label>
+                    <input type="email" id="customerEmail" name="customerEmail" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="customerAddress">Адрес доставки</label>
+                    <textarea id="customerAddress" name="customerAddress" rows="3" placeholder="Укажите адрес для доставки (необязательно, если планируете забрать из салона)"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="customerComment">Комментарий к заказу</label>
+                    <textarea id="customerComment" name="customerComment" rows="3" placeholder="Дополнительные пожелания или вопросы"></textarea>
+                </div>
+                
+                <button type="submit" class="submit-order">Оформить заказ</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
